@@ -14,9 +14,9 @@ class Cas < Formula
   def caveats
     <<~EOS
       To finish, run this once:
-        cas setup
+        cas
 
-      It sets up Claude Code and starts the menu bar app.
+      A window opens. Click Set Up, and the menu bar icon appears.
     EOS
   end
 
