@@ -1,8 +1,8 @@
 class Cas < Formula
   desc "Account switcher for Claude Code: limits at a glance, sessions that move"
   homepage "https://github.com/ironbee-ai/claude-account-switcher"
-  url "https://github.com/ironbee-ai/claude-account-switcher/releases/download/v0.1.2/cas-0.1.2-macos-universal.tar.gz"
-  sha256 "ac67aa991ce9ec0e14af2526360e78c36e3a921258245831b5cb56ce84dbdfa0"
+  url "https://github.com/ironbee-ai/claude-account-switcher/releases/download/v0.1.3/cas-0.1.3-macos-universal.tar.gz"
+  sha256 "4543035b74b0172f9e34ce037e6050ec469d7e2e3dbee000c0e194400f5ea7ae"
   license "MIT"
 
   depends_on :macos
