@@ -1,0 +1,43 @@
+name: Update formulae
+
+# Points each formula at the latest release of its tool. Runs a few times a
+# day, and on demand: gh workflow run update.yml -R ironbee-ai/homebrew-tap
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=ironbee-ai/claude-account-switcher
+          tag="$(gh release view --repo "$repo" --json tagName --jq .tagName)"
+          version="${tag#v}"
+          archive="cas-$version-macos-universal.tar.gz"
+          gh release download "$tag" --repo "$repo" --pattern "$archive"
+          sha="$(sha256sum "$archive" | cut -d ' ' -f 1)"
+          rm "$archive"
+          sed -i -E \
+            -e "s|^  url \".*\"|  url \"https://github.com/$repo/releases/download/$tag/$archive\"|" \
+            -e "s|^  sha256 \".*\"|  sha256 \"$sha\"|" \
+            Formula/cas.rb
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet; then
+            echo "Formula/cas.rb is already at $VERSION."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "cas $VERSION"
+          git push
