@@ -13,12 +13,10 @@ class Cas < Formula
 
   def caveats
     <<~EOS
-      To finish, run these two once:
+      To finish, run this once:
         cas setup
-        cas menubar on
 
-      After an upgrade, run `cas menubar on` again so the menu bar app
-      restarts on the new version.
+      It sets up Claude Code and starts the menu bar app.
     EOS
   end
 
